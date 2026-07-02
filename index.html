@@ -231,7 +231,7 @@ const STEPS = [
     ]
   },
   {
-    bot: ["좋아요! 먼저 시선부터."],
+    bot: ["좋아요! 먼저 시선부터 확인해볼게요."],
     q: "촬영할 때 시선은 어디를 봐야 할까요?",
     choices: [
       { text: "카메라 렌즈를 직접 쳐다본다", correct: false, tip: "카메라를 직접 보면 너무 딱딱해 보일 수 있어요!" },
@@ -241,17 +241,17 @@ const STEPS = [
     summary: "수강생은 튜터의 시선에서 신뢰감을 느낍니다.\n\n정면 모니터와 카메라 바로 아래를 바라봐주세요.\n몸은 정면을 유지 — 자세가 틀어지면 PIP에서 얼굴이 잘릴 수 있어요."
   },
   {
-    bot: ["시선 완벽! 다음은 마이크."],
+    bot: ["시선은 완벽하게 준비되셨네요! 다음은 마이크를 확인해볼게요."],
     q: "스탠드 마이크와 입 사이 적정 거리는?",
     choices: [
       { text: "한 뼘 (약 15cm) — 가까울수록 좋다", correct: false, tip: "너무 가까우면 팝 소리가 녹음돼요. 소리를 키우고 싶어도 마이크는 당기지 말아주세요!" },
-      { text: "두 뼘 (약 30cm) — 크게 말한다", correct: true },
+      { text: "두 뼘 (약 30cm) — 오디오 바가 노란색까지 오도록 크게 말한다", correct: true },
       { text: "팔 길이 (약 60cm) — 멀수록 깨끗하다", correct: false, tip: "너무 멀면 소리가 작고 울림이 섞여요." }
     ],
     summary: "깨끗한 음성은 강의 품질에 가장 큰 영향을 줍니다.\n\n두 뼘(~30cm) 거리에서 크게, 또렷하게 말해주세요.\n오디오 바가 노란색까지 차면 적정 볼륨이에요.\n\n⚠️ 마이크를 가까이 당기면 팝 소리가 녹음됩니다!"
   },
   {
-    bot: ["마이크 OK! 이제 화면 구성."],
+    bot: ["마이크 세팅도 완료됐어요! 이제 화면 구성을 확인해볼게요."],
     q: "실습할 때 오른쪽 녹화 화면에 뭘 띄워야 하나요?",
     choices: [
       { text: "PPT 전체화면 그대로 유지", correct: false, tip: "실습 때는 PPT가 아니라 브라우저를 띄워야 해요!" },
@@ -261,7 +261,7 @@ const STEPS = [
     summary: "오른쪽 화면이 곧 수강생이 보는 영상이에요.\n\n• 왼쪽 모니터(세로) — 대본, 참고자료\n• 오른쪽 모니터(가로) — 녹화 화면\n• 우측 하단 PIP에 튜터 얼굴\n\n설명 → PPT 전체화면\n실습 → 크롬 시크릿 모드 (Ctrl+Shift+N)"
   },
   {
-    bot: ["거의 다 왔어요! 마지막, 가장 중요한 질문."],
+    bot: ["거의 다 왔어요! 마지막으로 가장 중요한 질문을 드릴게요."],
     q: "말을 실수했을 때 어떻게 해야 하나요?",
     choices: [
       { text: "당황하지 말고 바로 이어서 다시 말한다", correct: false, tip: "그냥 이어가면 편집자가 어디를 잘라야 할지 몰라요!" },
@@ -392,9 +392,10 @@ function showComplete() {
   card.className = 'complete-card';
   card.innerHTML =
     '<div class="icon">🎬</div>' +
-    '<h2>촬영 준비 완료!</h2>' +
-    '<p>모든 항목을 확인했어요.<br>좋은 촬영 되세요!</p>' +
-    '<button class="restart-btn" onclick="restart()">처음부터 다시 하기</button>';
+    '<h2>모든 준비가 끝났어요!</h2>' +
+    '<p>튜터님이라면 분명 좋은 강의를 촬영해 주실 거예요!</p>' +
+    '<p style="margin-top:12px;color:#e8e4e4;font-size:15px;line-height:1.6">이제 실전에 앞서 <strong>리허설을 먼저 해볼게요.</strong><br>방금 확인한 내용을 한 번 적용해봅시다!</p>' +
+    '<button class="restart-btn" onclick="restart()">한번 더 체크할래요?</button>';
   chat.appendChild(card);
   scrollBottom();
 }
